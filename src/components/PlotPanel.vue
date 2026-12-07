@@ -1,7 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Plot } from '../core/types'
+import type { Plot, PlotBlock } from '../core/types'
 import { numberLabel } from '../core/workspace'
+
+const blockStyle = (block: PlotBlock) => {
+  if (!block.kind && !block.color) return {}
+  const tone = block.color ?? 'var(--panel-strong)'
+  if (block.kind === 'pure') return { fill: 'var(--good)', fillOpacity: '.62', stroke: 'var(--good)' }
+  if (block.kind === 'recommend') return { fill: 'transparent', stroke: 'var(--accent)', strokeWidth: '3', strokeDasharray: '7 4' }
+  if (block.kind === 'mix') return { fill: 'var(--warn)', fillOpacity: '.3', stroke: 'var(--warn)', strokeWidth: '2', strokeDasharray: '5 4' }
+  if (block.kind === 'cut') return { fill: 'var(--fg)', fillOpacity: '.5', stroke: 'var(--fg)' }
+  return { fill: tone, fillOpacity: '.55', stroke: tone }
+}
 
 function chartScale(plot: Plot) {
   const values = plot.marks.flatMap(mark => [mark.value, mark.limit ?? mark.value])
@@ -33,10 +43,12 @@ const rows = computed(() => {
     <svg v-if="plot.layout" class="plot-diagram" :viewBox="'0 0 ' + plot.layout.width + ' ' + plot.layout.height" role="img" :aria-label="plot.title">
       <g v-for="(block, index) in plot.layout.blocks" :key="'block-' + index" :data-tone="block.tone">
         <title v-if="block.label">{{ block.label }}</title>
-        <rect :x="block.x" :y="block.y" :width="block.width" :height="block.height" />
+        <rect :x="block.x" :y="block.y" :width="block.width" :height="block.height" :style="blockStyle(block)" />
         <text v-if="block.label && block.width >= plot.layout.width / 12" :x="block.x + block.width / 2" :y="block.y + block.height / 2"
           :font-size="plot.layout.width / 43" text-anchor="middle" dominant-baseline="central">{{ block.label }}</text>
       </g>
+      <text v-for="(label, index) in plot.layout.labels ?? []" :key="'label-' + index" :x="label.x" :y="label.y"
+        :font-size="plot.layout.width / 50" text-anchor="middle" dominant-baseline="central" :data-tone="label.tone">{{ label.text }}</text>
       <template v-for="(path, index) in plot.layout.paths" :key="'path-' + index">
         <polygon v-if="path.filled" :points="path.points.map(point => point.join(',')).join(' ')" :fill="path.color" />
         <polyline v-else :data-tone="path.tone" :points="path.points.map(point => point.join(',')).join(' ')" />

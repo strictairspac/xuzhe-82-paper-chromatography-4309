@@ -28,7 +28,7 @@
 .scenario[aria-pressed=true] { background: var(--panel-strong); border-color: var(--accent); }
 .scenario small { font-size: 12px; }
 
-.plot-diagram { display: block; width: 100%; max-height: 255px; margin: 0 auto 14px; background: var(--panel); border: 1px solid var(--line); }
+.plot-diagram { display: block; width: 100%; max-height: 330px; margin: 0 auto 14px; background: var(--panel); border: 1px solid var(--line); }
 .plot-diagram rect { fill: var(--panel-strong); stroke: var(--line); vector-effect: non-scaling-stroke; }
 .plot-diagram [data-tone=good] rect { fill: color-mix(in oklch, var(--accent) 25%, var(--panel)); stroke: var(--accent); }
 .plot-diagram [data-tone=warn] rect { fill: color-mix(in oklch, var(--warn) 30%, var(--panel)); stroke: var(--warn); }
@@ -36,3 +36,19 @@
 .plot-diagram polyline { stroke: var(--accent); stroke-width: 2.5px; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .plot-diagram polyline[data-tone=neutral] { stroke: var(--muted); stroke-dasharray: 6 5; }
 .plot-diagram polyline[data-tone=warn] { stroke: var(--warn); }
+.plot-diagram text[data-tone=good] { fill: var(--good); }
+.plot-diagram text[data-tone=warn] { fill: var(--warn); }
+.plot-diagram text[data-tone=neutral] { fill: var(--muted); }
+.cut-panel { display: grid; gap: 13px; margin-bottom: 20px; }
+.cut-controls { display: grid; gap: 13px; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); }
+.cut-verdict { padding: 13px 16px; border-left: 4px solid var(--line); background: var(--panel-strong); }
+.cut-verdict[data-enough=true] { border-left-color: var(--good); }
+.cut-verdict[data-enough=false] { border-left-color: var(--warn); }
+.cut-verdict h3 { margin-bottom: 5px; }
+.cut-verdict p { margin-bottom: 0; font-size: 14px; }
+.cut-warnings { margin: 0; padding-left: 20px; color: var(--warn); font-size: 13px; }
+.cut-ledger { display: grid; gap: 7px; }
+.cut-row { display: grid; grid-template-columns: 1fr auto; gap: 7px; align-items: center; padding: 8px 11px; border: 1px solid var(--line); background: var(--bg); font-size: 13px; }
+.cut-row small { display: block; color: var(--muted); }
+.cut-row .actions { gap: 6px; }
+.cut-badge { font: 600 11px var(--code); color: var(--muted); }

@@ -1,14 +1,22 @@
 import { meta } from './workspace'
-import type { State } from './types'
+import { seedRecords } from '../domain/records'
+import type { Item, State } from './types'
 
 const key = meta.slug + ':workspace:v1'
+
+export function storageKey() {
+  return key
+}
 
 export function readState(): State | undefined {
   try {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
     if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
-    return data
+    if (Array.isArray(data.cuts)) return data
+    const known = new Set(data.items.map((item: Item) => item.id))
+    const missing = seedRecords.filter(item => !known.has(item.id)).map(item => structuredClone(item))
+    return { ...data, items: data.items.concat(missing), cuts: [] }
   } catch {
     return undefined
   }
